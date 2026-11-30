@@ -1,1320 +1,794 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hotel TV Welcome</title>
+  <title>Quản Trị TV Khách Sạn (50 Phòng & Quảng Cáo)</title>
   <style>
-    :root {
-      --bg-top: #18100b;
-      --bg-bottom: #261810;
-      --card-bg: rgba(42, 27, 18, 0.78);
-      --card-border: rgba(255, 235, 210, 0.22);
-      --focus-border: #f5b971;
-      --focus-bg: rgba(74, 47, 30, 0.94);
-      --text-main: #f7efe6;
-      --text-muted: #cbbba8;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f3f4f6;
+      color: #111827;
+      padding: 22px;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      outline: none;
-    }
-
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      font-family: "Segoe UI", Roboto, "Noto Sans JP", "Noto Sans SC", "Noto Sans KR", Arial, sans-serif;
-      color: var(--text-main);
-      background: radial-gradient(circle at 20% 25%, #2c1c12 0%, var(--bg-top) 45%, var(--bg-bottom) 100%);
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-    }
-
-    body.has-bg-image::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: linear-gradient(
-        90deg,
-        rgba(16, 10, 6, 0.76) 0%,
-        rgba(16, 10, 6, 0.50) 55%,
-        rgba(16, 10, 6, 0.74) 100%
-      );
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .screen {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      height: 100%;
-      padding: 24px 42px 32px 42px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 24px;
-    }
-
-    .welcome-box {
-      max-width: 66%;
-    }
-
-    .hotel-brand-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 32px;
-    }
-
-    .hotel-logo-img {
-      height: 44px;
-      max-width: 140px;
-      object-fit: contain;
-      border-radius: 8px;
-      background: rgba(255, 244, 228, 0.1);
-      padding: 4px 8px;
-      border: 1px solid rgba(255, 235, 210, 0.2);
-      display: none;
-    }
-
-    .hotel-logo-img.visible {
-      display: block;
-    }
-
-    .hotel-brand-name {
-      font-size: clamp(16px, 1.55vw, 24px);
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--focus-border);
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
-    }
-
-    .welcome-title {
-      font-size: clamp(32px, 3.9vw, 62px);
-      font-weight: 500;
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-      color: var(--text-main);
-      margin-bottom: 8px;
-      word-break: break-word;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
-    }
-
-    .welcome-room {
-      font-size: clamp(19px, 1.8vw, 28px);
-      font-weight: 500;
-      color: var(--text-main);
-      letter-spacing: 0.02em;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
-    }
-
-    .wifi-info {
-      margin-top: 8px;
-      display: none;
-      align-items: center;
-      gap: 8px;
-      font-size: clamp(13px, 1.2vw, 16px);
-      color: var(--text-muted);
-      background: rgba(20, 12, 8, 0.56);
-      border: 1px solid rgba(255, 235, 210, 0.16);
-      border-radius: 8px;
-      padding: 5px 11px;
-      width: fit-content;
-      max-width: 100%;
-    }
-
-    .wifi-info.visible {
-      display: inline-flex;
-    }
-
-    .wifi-info svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-      stroke: var(--focus-border);
-      fill: none;
-      stroke-width: 2;
-    }
-
-    .wifi-info strong {
-      color: var(--text-main);
-      font-weight: 600;
-    }
-
-    .meta-box {
-      text-align: right;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
-    }
-
-    .clock-line {
-      font-size: clamp(15px, 1.4vw, 21px);
-      color: var(--text-muted);
-    }
-
-    .clock-line .time-strong {
-      color: var(--text-main);
-      font-weight: 600;
-      margin-left: 8px;
-    }
-
-    .weather-row {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 10px;
-    }
-
-    .weather-icon {
-      width: 34px;
-      height: 34px;
-      stroke: var(--text-main);
-      fill: none;
-      stroke-width: 2;
-    }
-
-    .weather-temp-main {
-      font-size: clamp(24px, 2.4vw, 38px);
-      font-weight: 500;
-      line-height: 1;
-    }
-
-    .weather-temp-sub {
-      font-size: clamp(13px, 1.1vw, 17px);
-      color: var(--text-muted);
-      text-align: left;
-      line-height: 1.2;
-    }
-
-    .lang-switch {
-      margin-top: 2px;
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: clamp(13px, 1.1vw, 16px);
-      cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
-    }
-
-    .lang-switch .active-lang {
-      color: var(--text-main);
-      font-weight: 700;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    .lang-switch:focus,
-    .lang-switch.tv-focused {
-      border-color: var(--focus-border);
-      background: var(--focus-bg);
-      color: var(--text-main);
-      transform: scale(1.03);
-    }
-
-    .bottom-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(180px, 1.45fr);
-      gap: 16px;
-      width: 100%;
-    }
-
-    .menu-card {
-      height: 168px;
-      max-height: 28vh;
-      min-height: 120px;
-      background: var(--card-bg);
-      border: 1.5px solid var(--card-border);
-      border-radius: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      padding: 14px;
-      cursor: pointer;
-      will-change: transform;
-      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
-    }
-
-    .menu-card svg {
-      width: 44px;
-      height: 44px;
-      stroke: var(--text-main);
-      fill: none;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .menu-label {
-      font-size: clamp(13px, 1.2vw, 18px);
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--text-main);
-      text-align: center;
-    }
-
-    .promo-card {
-      position: relative;
-      height: 168px;
-      max-height: 28vh;
-      min-height: 120px;
-      background: #120c08;
-      border: 1.5px solid var(--card-border);
-      border-radius: 14px;
-      overflow: hidden;
-      padding: 0;
-      cursor: pointer;
-      will-change: transform;
-      transition: transform 0.14s ease, border-color 0.14s ease;
-    }
-
-    .promo-card video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .promo-fallback {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 14px;
-      background: linear-gradient(135deg, rgba(64, 41, 26, 0.9), rgba(26, 17, 11, 0.95));
-      color: var(--text-main);
-      text-align: center;
-    }
-
-    .promo-badge {
-      position: absolute;
-      left: 10px;
-      bottom: 10px;
-      right: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 10px;
-      border-radius: 8px;
-      background: rgba(15, 10, 7, 0.78);
-      font-size: 13px;
-      color: var(--text-main);
-    }
-
-    .promo-badge span:last-child {
-      font-size: 11px;
-      color: var(--focus-border);
-      white-space: nowrap;
-    }
-
-    .menu-card:focus,
-    .menu-card.tv-focused,
-    .promo-card:focus,
-    .promo-card.tv-focused {
-      border-color: var(--focus-border);
-      background: var(--focus-bg);
-      transform: translateY(-3px) scale(1.02);
-    }
-
-    .tv-picker-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(8, 5, 3, 0.88);
-      z-index: 800;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 28px;
-    }
-
-    .tv-picker-modal.active {
-      display: flex;
-    }
-
-    .tv-picker-box {
-      width: min(860px, 94vw);
-      background: linear-gradient(160deg, #352216, #1d120c);
-      border: 1.5px solid var(--focus-border);
-      border-radius: 18px;
-      padding: 26px 30px;
-    }
-
-    .tv-picker-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-    }
-
-    .tv-picker-title {
-      font-size: 26px;
-      font-weight: 600;
-      color: var(--text-main);
-    }
-
-    .tv-picker-sub {
-      font-size: 14px;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    .tv-picker-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .tv-app-btn {
-      background: var(--card-bg);
-      border: 1.5px solid var(--card-border);
-      border-radius: 16px;
-      padding: 20px 16px;
-      color: var(--text-main);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      will-change: transform;
-      transition: transform 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
-    }
-
-    .tv-app-logo-wrap {
-      width: 78px;
-      height: 78px;
-      border-radius: 18px;
-      background: rgba(255, 244, 228, 0.08);
-      border: 1px solid rgba(255, 235, 210, 0.18);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .tv-app-logo-img {
-      width: 66px;
-      height: 66px;
-      object-fit: contain;
+    .container { max-width: 1200px; margin: 0 auto; }
+    .top-card {
+      background: #fff;
+      padding: 20px 24px;
       border-radius: 12px;
-    }
-
-    .tv-app-logo-svg {
-      width: 44px;
-      height: 44px;
-      stroke: var(--focus-border);
-      fill: none;
-      stroke-width: 1.8;
-    }
-
-    .tv-app-name {
-      font-size: 20px;
-      font-weight: 600;
-      text-align: center;
-      color: var(--text-main);
-    }
-
-    .tv-app-pkg {
-      font-size: 12px;
-      color: var(--text-muted);
-      word-break: break-all;
-      text-align: center;
-    }
-
-    .tv-app-btn:focus,
-    .tv-app-btn.picker-focused,
-    .tv-cancel-btn:focus,
-    .tv-cancel-btn.picker-focused {
-      border-color: var(--focus-border);
-      background: var(--focus-bg);
-      transform: translateY(-3px) scale(1.03);
-    }
-
-    .tv-picker-footer {
-      margin-top: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
       display: flex;
-      justify-content: flex-end;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
     }
-
-    .tv-cancel-btn {
-      padding: 10px 22px;
-      border-radius: 10px;
-      border: 1.5px solid var(--card-border);
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-main);
-      font-size: 15px;
+    .top-card h1 { font-size: 21px; }
+    .top-card p { font-size: 13px; color: #6b7280; margin-top: 4px; }
+    .pin-box { display: flex; align-items: center; gap: 8px; }
+    input[type="text"], input[type="password"], select, textarea {
+      padding: 8px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+      font-family: inherit;
+    }
+    input[type="text"], input[type="password"], select { height: 38px; padding: 0 12px; }
+    textarea.guest-textarea {
+      width: 100%;
+      min-height: 56px;
+      line-height: 1.35;
+      resize: vertical;
+    }
+    button {
+      height: 38px;
+      padding: 0 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
       cursor: pointer;
     }
+    button:hover { opacity: 0.92; }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-success { background: #16a34a; color: #fff; }
+    .btn-secondary { background: #e5e7eb; color: #1f2937; }
+    .btn-warning { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .btn-danger { background: #fee2e2; color: #991b1b; }
+    .btn-sm { height: 32px; padding: 0 10px; font-size: 13px; }
 
-    .fullscreen-promo {
-      position: fixed;
-      inset: 0;
-      background: #000;
-      z-index: 999;
-      display: none;
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab-btn {
+      background: #e5e7eb;
+      color: #374151;
+      padding: 0 18px;
+      height: 40px;
     }
-
-    .fullscreen-promo.active {
-      display: block;
-    }
-
-    .fullscreen-promo video {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .fullscreen-hint {
-      position: absolute;
-      top: 20px;
-      right: 28px;
-      background: rgba(0, 0, 0, 0.65);
+    .tab-btn.active {
+      background: #111827;
       color: #fff;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-size: 15px;
     }
 
-    .toast {
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .toolbar {
+      background: #fff;
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    }
+    .toolbar-group { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    .wifi-card {
+      background: #fff;
+      padding: 16px 18px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    }
+    .wifi-card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+    .wifi-card-sub {
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 12px;
+    }
+    .wifi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 5px;
+    }
+
+    .table-wrap {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 780px; }
+    th, td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: #f9fafb;
+      font-size: 12px;
+      font-weight: 700;
+      color: #4b5563;
+      text-transform: uppercase;
+    }
+    .room-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      background: #eef2ff;
+      color: #1e40af;
+    }
+    .status-tag {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .status-occupied { background: #dcfce7; color: #166534; }
+    .status-vacant { background: #f3f4f6; color: #4b5563; }
+    .full-input { width: 100%; }
+    .actions-cell { display: flex; gap: 6px; align-items: center; }
+
+    .notice {
       position: fixed;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(20, 14, 10, 0.94);
-      border: 1px solid var(--focus-border);
-      color: var(--text-main);
-      padding: 10px 20px;
-      border-radius: 10px;
-      font-size: 16px;
+      bottom: 20px;
+      right: 20px;
+      background: #111827;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 14px;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
-      z-index: 1100;
     }
-
-    .toast.show {
-      opacity: 1;
-    }
+    .notice.show { opacity: 1; }
   </style>
 </head>
 <body>
-  <div class="screen">
-    <div class="top-bar">
-      <div class="welcome-box">
-        <div id="hotelBrandRow" class="hotel-brand-row">
-          <img id="hotelLogoImg" class="hotel-logo-img" alt="Hotel Logo" />
-          <span id="hotelBrandName" class="hotel-brand-name">HOTEL</span>
+  <div class="container">
+    <div class="top-card">
+      <div>
+        <h1>Hệ Thống Quản Lý TV Khách Sạn (50 Phòng)</h1>
+        <p>Đồng bộ trực tiếp lên Cloudflare Worker — Áp dụng tức thì cho 50 Box ATV.</p>
+      </div>
+      <div class="pin-box">
+        <label for="pinInput" style="font-size: 13px; font-weight: 600;">PIN Lễ Tân:</label>
+        <input id="pinInput" type="password" value="1234" style="width: 110px;" />
+        <button id="reloadCloudBtn" class="btn-secondary">Tải lại dữ liệu</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="roomsPanel">1. Lời Chào 50 Phòng</button>
+      <button class="tab-btn" data-tab="promosPanel">2. Clip Quảng Cáo Chung (R2)</button>
+      <button class="tab-btn" data-tab="mediaWifiPanel">3. Ảnh Nền & Wi-Fi</button>
+    </div>
+
+    <!-- TAB 1: QUẢN LÝ 50 PHÒNG -->
+    <div id="roomsPanel" class="panel active">
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <input id="searchInput" type="text" placeholder="Tìm số phòng hoặc tên khách..." />
+          <select id="filterStatus">
+            <option value="all">Tất cả (50 phòng)</option>
+            <option value="occupied">Đang có khách</option>
+            <option value="vacant">Phòng trống</option>
+          </select>
+          <span id="statsText" style="font-size: 13px; color: #4b5563;"></span>
         </div>
-        <h1 id="welcomeHeading" class="welcome-title">Welcome<br>Guest</h1>
-        <div id="roomSubText" class="welcome-room">Room 101</div>
-        <div id="wifiBox" class="wifi-info">
-          <svg viewBox="0 0 24 24">
-            <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
-            <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
-            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
-            <circle cx="12" cy="20" r="1"></circle>
-          </svg>
-          <span id="wifiText"></span>
+        <div class="toolbar-group">
+          <button id="saveRoomsBtn" class="btn-success">Lưu 50 phòng lên Cloudflare</button>
+          <button id="init50Btn" class="btn-secondary">Khởi tạo mẫu 50 phòng</button>
         </div>
       </div>
 
-      <div class="meta-box">
-        <div class="clock-line">
-          <span id="rightDateText">Tuesday, November 24</span>
-          <span id="clockTime" class="time-strong">9:00 PM</span>
-        </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 100px;">Phòng</th>
+              <th style="width: 115px;">Trạng thái</th>
+              <th>Tên khách hiển thị (Enter để xuống dòng cho khách thứ 2)</th>
+              <th style="width: 125px;">Ngôn ngữ</th>
+              <th style="width: 215px;">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="roomsBody"></tbody>
+        </table>
+      </div>
+    </div>
 
-        <div class="weather-row">
-          <svg class="weather-icon" viewBox="0 0 64 64">
-            <circle cx="24" cy="24" r="9"></circle>
-            <path d="M24 6v5M24 37v5M6 24h5M37 24h5M11.3 11.3l3.5 3.5M33.2 33.2l3.5 3.5M36.7 11.3l-3.5 3.5M14.8 33.2l-3.5 3.5"></path>
-            <path d="M24 44h22a9 9 0 0 0 1.4-17.9A12 12 0 0 0 24.4 22"></path>
-          </svg>
-          <div id="weatherMain" class="weather-temp-main">22°C</div>
-          <div class="weather-temp-sub">
-            <div id="weatherHigh">22°C</div>
-            <div id="weatherLow">(18)</div>
+    <!-- TAB 2: QUẢN LÝ CLIP QUẢNG CÁO CHUNG -->
+    <div id="promosPanel" class="panel">
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <button id="addPromoBtn" class="btn-primary">+ Thêm link clip MP4</button>
+          <span style="font-size: 13px; color: #4b5563;">Dán link trực tiếp file .mp4 trên Cloudflare R2 (hỗ trợ phát nối tiếp).</span>
+        </div>
+        <div class="toolbar-group">
+          <button id="savePromosBtn" class="btn-success">Lưu danh sách clip</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 70px;">STT</th>
+              <th style="width: 240px;">Tiêu đề hiển thị trên TV</th>
+              <th>URL Video MP4 (Cloudflare R2)</th>
+              <th style="width: 110px;">Trạng thái</th>
+              <th style="width: 90px;">Xóa</th>
+            </tr>
+          </thead>
+          <tbody id="promosBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 3: QUẢN LÝ THƯƠNG HIỆU, ẢNH NỀN KHÁCH SẠN & WI-FI -->
+    <div id="mediaWifiPanel" class="panel">
+      <div class="wifi-card">
+        <div class="wifi-card-title">Tên & Logo Khách Sạn Trên Màn Hình TV</div>
+        <div class="wifi-card-sub">Hiển thị ở góc trên bên trái màn hình TV; để trống logo nếu chỉ muốn hiện tên khách sạn.</div>
+        <div class="wifi-grid">
+          <div>
+            <label class="field-label" for="hotelNameInput">Tên khách sạn</label>
+            <input id="hotelNameInput" type="text" class="full-input" placeholder="VD: GRANDVIEW HOTEL" />
+          </div>
+          <div>
+            <label class="field-label" for="hotelLogoInput">URL Logo khách sạn (Cloudflare R2)</label>
+            <input id="hotelLogoInput" type="text" class="full-input" placeholder="https://pub-xxxx.r2.dev/logo-hotel.png" />
           </div>
         </div>
-
-        <button id="langBtn" class="lang-switch tv-nav" data-action="lang">
-          <span id="langEn" class="active-lang">English</span>
-          <span>/</span>
-          <span id="langJa">日本語</span>
-          <span>/</span>
-          <span id="langZh">中文</span>
-          <span>/</span>
-          <span id="langKo">한국어</span>
-        </button>
       </div>
-    </div>
 
-    <div class="bottom-grid">
-      <button class="menu-card tv-nav" data-action="tv">
-        <svg viewBox="0 0 64 64">
-          <rect x="10" y="18" width="44" height="32" rx="4"></rect>
-          <path d="M22 8l10 10 10-10"></path>
-        </svg>
-        <span id="lblTv" class="menu-label">TV CHANNELS</span>
-      </button>
-
-      <button class="menu-card tv-nav" data-action="movies">
-        <svg viewBox="0 0 64 64">
-          <rect x="10" y="18" width="44" height="32" rx="4"></rect>
-          <path d="M10 26h44"></path>
-          <path d="M14 18l6-8h8l-6 8M28 18l6-8h8l-6 8M42 18l6-8h4l-6 8"></path>
-        </svg>
-        <span id="lblMovies" class="menu-label">MOVIES</span>
-      </button>
-
-      <button class="menu-card tv-nav" data-action="services">
-        <svg viewBox="0 0 64 64">
-          <path d="M14 44a18 18 0 0 1 36 0Z"></path>
-          <path d="M32 22v4M26 22h12M10 48h44"></path>
-        </svg>
-        <span id="lblServices" class="menu-label">HOTEL SERVICES</span>
-      </button>
-
-      <button class="menu-card tv-nav" data-action="roomservice">
-        <svg viewBox="0 0 64 64">
-          <path d="M18 14v14a6 6 0 0 0 12 0V14M24 14v36"></path>
-          <path d="M42 14v36M42 14c5 0 8 5 8 13v5h-8"></path>
-        </svg>
-        <span id="lblRoomService" class="menu-label">ROOM SERVICE</span>
-      </button>
-
-      <button id="promoCard" class="promo-card tv-nav" data-action="promo">
-        <video id="miniPromoVideo" autoplay muted playsinline preload="metadata"></video>
-        <div id="promoFallback" class="promo-fallback">
-          <strong style="font-size: 18px;">HOTEL HIGHLIGHTS</strong>
-          <span style="font-size: 13px; color: var(--text-muted);">Chưa có video quảng cáo chung</span>
-        </div>
-        <div class="promo-badge">
-          <span id="promoTitle">Promotions</span>
-          <span id="promoHint">OK: Fullscreen</span>
-        </div>
-      </button>
-    </div>
-  </div>
-
-  <div id="tvPickerModal" class="tv-picker-modal">
-    <div class="tv-picker-box">
-      <div class="tv-picker-header">
-        <div>
-          <div id="tvPickerTitle" class="tv-picker-title">Select TV App</div>
-          <div id="tvPickerSub" class="tv-picker-sub">Use D-pad / OK to launch, Back to return</div>
+      <div class="wifi-card">
+        <div class="wifi-card-title">Thông Tin Wi-Fi Hiển Thị Dưới Số Phòng</div>
+        <div class="wifi-card-sub">Hiển thị gọn ngay dưới dòng Room 101 trên TV; để trống nếu không muốn hiện.</div>
+        <div class="wifi-grid">
+          <div>
+            <label class="field-label" for="wifiNameInput">Tên Wi-Fi (SSID)</label>
+            <input id="wifiNameInput" type="text" class="full-input" placeholder="VD: Hotel_Guest_5G" />
+          </div>
+          <div>
+            <label class="field-label" for="wifiPassInput">Mật khẩu Wi-Fi</label>
+            <input id="wifiPassInput" type="text" class="full-input" placeholder="VD: 88889999" />
+          </div>
         </div>
       </div>
 
-      <div id="tvPickerGrid" class="tv-picker-grid"></div>
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <button id="addBgBtn" class="btn-primary">+ Thêm link ảnh nền</button>
+          <span style="font-size: 13px; color: #4b5563;">Dán link trực tiếp file ảnh (.jpg, .png, .webp) trên Cloudflare R2 — các ảnh đang bật sẽ tự động luân phiên trên TV.</span>
+        </div>
+        <div class="toolbar-group">
+          <button id="saveSettingsBtn" class="btn-success">Lưu cài đặt TV</button>
+        </div>
+      </div>
 
-      <div class="tv-picker-footer">
-        <button type="button" id="tvPickerCancelBtn" class="tv-cancel-btn tv-picker-item" data-cancel="1">Close</button>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 70px;">STT</th>
+              <th style="width: 240px;">Tiêu đề ảnh nền</th>
+              <th>URL Ảnh Nền (Cloudflare R2)</th>
+              <th style="width: 110px;">Trạng thái</th>
+              <th style="width: 90px;">Xóa</th>
+            </tr>
+          </thead>
+          <tbody id="backgroundsBody"></tbody>
+        </table>
       </div>
     </div>
   </div>
 
-  <div id="fullscreenPromo" class="fullscreen-promo">
-    <video id="fullPromoVideo" playsinline preload="metadata"></video>
-    <div id="fullscreenHint" class="fullscreen-hint">Press any key to exit</div>
-  </div>
-
-  <div id="toast" class="toast"></div>
+  <div id="notice" class="notice"></div>
 
   <script>
     const API_BASE = "https://hotel-tv-api.cuongnguyen787.workers.dev";
-    const params = new URLSearchParams(window.location.search);
-    const roomCode = (params.get("room") || "101").trim();
-    const CACHE_KEY = `hotel_tv_state_${roomCode}_v2`;
+    const PIN_KEY = "hotel_admin_pin_v1";
+    const LOCAL_SETTINGS_KEY = "hotel_admin_settings_v1";
 
-    const LANG_ORDER = ["en", "ja", "zh", "ko"];
+    let roomsData = [];
+    let promosData = [];
+    let backgroundsData = [];
+    let wifiSettings = { wifiName: "", wifiPass: "", hotelName: "", hotelLogo: "" };
 
-    const DEFAULT_TV_APPS = [
-      { pkg: "com.nghenhin24h.vietplaytv", name: "Vietplaytv", icon: "" },
-      { pkg: "vn.vtvcab.vtvprime.atv", name: "VTVprime", icon: "" },
-      { pkg: "com.sports.tv", name: "SportsTV", icon: "" }
-    ];
-
-    const DEFAULT_MOVIE_APPS = [
-      { pkg: "com.google.android.youtube.tv", name: "YouTube", icon: "" },
-      { pkg: "com.iqiyi.i18n.tv", name: "iQIYI", icon: "" },
-      { pkg: "ar.tvplayer.tv", name: "TVmate", icon: "" }
-    ];
-
-    const I18N = {
-      en: {
-        welcomePrefix: "Welcome",
-        defaultGuest: "Guest",
-        formatRoom: (r) => `Room ${r}`,
-        locale: "en-US",
-        tv: "TV CHANNELS",
-        movies: "MOVIES",
-        services: "HOTEL SERVICES",
-        roomService: "ROOM SERVICE",
-        promoHint: "OK: Fullscreen",
-        fsHint: "Press any key to exit",
-        pickerTitleTv: "Select TV App",
-        pickerTitleMovies: "Select Movie & Video App",
-        pickerSub: "Use D-pad / OK to launch, Back to return",
-        pickerClose: "Close",
-        wifiPrefix: "Wi-Fi",
-        passLabel: "Pass"
-      },
-      ja: {
-        welcomePrefix: "ようこそ",
-        defaultGuest: "お客様",
-        formatRoom: (r) => `部屋 ${r}`,
-        locale: "ja-JP",
-        tv: "テレビチャンネル",
-        movies: "映画・VOD",
-        services: "ホテル案内",
-        roomService: "ルームサービス",
-        promoHint: "OK: 全画面表示",
-        fsHint: "いずれかのキーで戻る",
-        pickerTitleTv: "テレビアプリを選択",
-        pickerTitleMovies: "映画・動画アプリを選択",
-        pickerSub: "方向キー / OKで起動、戻るキーで終了",
-        pickerClose: "閉じる",
-        wifiPrefix: "Wi-Fi",
-        passLabel: "PW"
-      },
-      zh: {
-        welcomePrefix: "欢迎光临",
-        defaultGuest: "贵宾",
-        formatRoom: (r) => `${r} 房间`,
-        locale: "zh-CN",
-        tv: "电视频道",
-        movies: "电影点播",
-        services: "酒店服务",
-        roomService: "客房送餐",
-        promoHint: "OK: 全屏播放",
-        fsHint: "按任意键返回",
-        pickerTitleTv: "选择电视应用",
-        pickerTitleMovies: "选择影视应用",
-        pickerSub: "使用方向键 / OK 启动，返回键退出",
-        pickerClose: "关闭",
-        wifiPrefix: "Wi-Fi",
-        passLabel: "密码"
-      },
-      ko: {
-        welcomePrefix: "환영합니다",
-        defaultGuest: "고객님",
-        formatRoom: (r) => `${r}호`,
-        locale: "ko-KR",
-        tv: "TV 채널",
-        movies: "영화·VOD",
-        services: "호텔 안내",
-        roomService: "룸서비스",
-        promoHint: "OK: 전체 화면",
-        fsHint: "아무 키나 눌러 돌아가기",
-        pickerTitleTv: "TV 앱 선택",
-        pickerTitleMovies: "영화·동영상 앱 선택",
-        pickerSub: "방향키 / OK로 실행, 뒤로 가기로 닫기",
-        pickerClose: "닫기",
-        wifiPrefix: "Wi-Fi",
-        passLabel: "비밀번호"
-      }
-    };
-
-    let currentLang = "en";
-    let manualLangOverride = false;
-    let activePromos = [];
-    let currentPromoIdx = 0;
-    let lastPromoSignature = "";
-    let lastBgUrl = "";
-    let lastLogoUrl = "";
-    let isFullscreenPromo = false;
-    let isTvPickerOpen = false;
-    let pickerMode = "tv";
-    let returnFocusIndex = 1;
-    let isLauncherPaused = false;
-    let isSyncing = false;
-
-    const miniVideo = document.getElementById("miniPromoVideo");
-    const fullVideo = document.getElementById("fullPromoVideo");
-    const promoFallback = document.getElementById("promoFallback");
-    const promoTitleEl = document.getElementById("promoTitle");
-    const tvPickerModal = document.getElementById("tvPickerModal");
-    const tvPickerGrid = document.getElementById("tvPickerGrid");
-    const cancelBtn = document.getElementById("tvPickerCancelBtn");
-    const wifiBox = document.getElementById("wifiBox");
-    const wifiText = document.getElementById("wifiText");
-    const hotelLogoImg = document.getElementById("hotelLogoImg");
-    const hotelBrandName = document.getElementById("hotelBrandName");
-    let pickerItems = [];
-    let pickerFocusIdx = 0;
-
-    function showToast(msg) {
-      const el = document.getElementById("toast");
+    function notify(msg) {
+      const el = document.getElementById("notice");
       el.textContent = msg;
       el.classList.add("show");
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2500);
+      clearTimeout(window._nTimer);
+      window._nTimer = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
-    function escapeHtml(str) {
+    function getPin() {
+      const val = document.getElementById("pinInput").value.trim();
+      if (val) localStorage.setItem(PIN_KEY, val);
+      return val || "1234";
+    }
+
+    function createDefault50Rooms() {
+      const list = [];
+      for (let floor = 1; floor <= 5; floor++) {
+        for (let num = 1; num <= 10; num++) {
+          const code = String(floor * 100 + num);
+          list.push({
+            room: code,
+            guestName: code === "101" ? "Mr. Yamada" : "",
+            status: code === "101" ? "occupied" : "vacant",
+            lang: "en",
+            temp: 22,
+            tempLow: 18
+          });
+        }
+      }
+      return list;
+    }
+
+    function escapeAttr(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
         .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/>/g, "&gt;");
     }
 
-    function applyHotelBrand(record, state) {
-      const name = String(
-        state.hotelName || state.hotelTitle || record.hotelName || ""
-      ).trim();
-      hotelBrandName.textContent = name || "HOTEL";
-
-      const logo = String(
-        state.hotelLogo || state.logoUrl || record.hotelLogo || ""
-      ).trim();
-      if (logo !== lastLogoUrl) {
-        lastLogoUrl = logo;
-        if (logo) {
-          hotelLogoImg.src = logo;
-          hotelLogoImg.classList.add("visible");
-        } else {
-          hotelLogoImg.removeAttribute("src");
-          hotelLogoImg.classList.remove("visible");
-        }
-      }
-    }
-
-    hotelLogoImg.addEventListener("error", () => {
-      hotelLogoImg.classList.remove("visible");
-    });
-
-    function applyBackgroundImage(url) {
-      const cleanUrl = String(url || "").trim();
-      if (cleanUrl === lastBgUrl) return;
-      lastBgUrl = cleanUrl;
-
-      if (cleanUrl) {
-        const safeUrl = cleanUrl.replace(/"/g, "%22");
-        document.body.style.backgroundImage = `url("${safeUrl}")`;
-        document.body.classList.add("has-bg-image");
-      } else {
-        document.body.style.backgroundImage = "";
-        document.body.classList.remove("has-bg-image");
-      }
-    }
-
-    function applyWifiInfo(record, state, dict) {
-      const ssid = String(
-        record.wifiName || record.wifiSsid || record.wifi || state.wifiName || state.wifiSsid || ""
-      ).trim();
-      const pass = String(
-        record.wifiPass || record.wifiPassword || record.password || state.wifiPass || state.wifiPassword || ""
-      ).trim();
-
-      if (!ssid && !pass) {
-        wifiBox.classList.remove("visible");
-        wifiText.innerHTML = "";
-        return;
-      }
-
-      const parts = [];
-      if (ssid) parts.push(`${escapeHtml(dict.wifiPrefix)}: <strong>${escapeHtml(ssid)}</strong>`);
-      if (pass) parts.push(`${escapeHtml(dict.passLabel)}: <strong>${escapeHtml(pass)}</strong>`);
-      wifiText.innerHTML = parts.join(" &nbsp;•&nbsp; ");
-      wifiBox.classList.add("visible");
-    }
-
-    function getAppsForMode(mode) {
-      if (mode === "movies") {
-        let apps = DEFAULT_MOVIE_APPS;
-        if (window.AndroidBridge && typeof window.AndroidBridge.getMovieAppsJson === "function") {
-          try {
-            const parsed = JSON.parse(window.AndroidBridge.getMovieAppsJson());
-            if (Array.isArray(parsed) && parsed.length > 0) {
-              apps = parsed;
-            }
-          } catch (_e) {}
-        }
-        return apps;
-      }
-
-      let apps = DEFAULT_TV_APPS;
-      if (window.AndroidBridge && typeof window.AndroidBridge.getTvAppsJson === "function") {
-        try {
-          const parsed = JSON.parse(window.AndroidBridge.getTvAppsJson());
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            apps = parsed;
-          }
-        } catch (_e) {}
-      }
-      return apps;
-    }
-
-    function updatePickerTexts() {
-      const dict = I18N[currentLang] || I18N.en;
-      document.getElementById("tvPickerTitle").textContent =
-        pickerMode === "movies" ? dict.pickerTitleMovies : dict.pickerTitleTv;
-      document.getElementById("tvPickerSub").textContent = dict.pickerSub;
-      cancelBtn.textContent = dict.pickerClose;
-    }
-
-    function renderAppCards(mode) {
-      const apps = getAppsForMode(mode);
-      tvPickerGrid.innerHTML = apps.map((app) => {
-        const hasIcon = app.icon && String(app.icon).startsWith("data:image/");
-        const logoHtml = hasIcon
-          ? `<img class="tv-app-logo-img" src="${escapeHtml(app.icon)}" alt="${escapeHtml(app.name)}" />`
-          : `<svg class="tv-app-logo-svg" viewBox="0 0 64 64"><rect x="10" y="18" width="44" height="32" rx="4"></rect><path d="M22 8l10 10 10-10"></path></svg>`;
-
-        return `
-          <button type="button" class="tv-app-btn tv-picker-item" data-pkg="${escapeHtml(app.pkg)}" data-name="${escapeHtml(app.name)}">
-            <div class="tv-app-logo-wrap">${logoHtml}</div>
-            <span class="tv-app-name">${escapeHtml(app.name)}</span>
-            <span class="tv-app-pkg">${escapeHtml(app.pkg)}</span>
-          </button>
-        `;
-      }).join("");
-
-      const appButtons = Array.from(tvPickerGrid.querySelectorAll(".tv-picker-item"));
-      pickerItems = [...appButtons, cancelBtn];
-
-      pickerItems.forEach((el, idx) => {
-        el.onmouseenter = () => setPickerFocus(idx);
-        el.onclick = () => {
-          setPickerFocus(idx);
-          if (el.dataset.cancel === "1") {
-            closeTvPicker();
-          } else {
-            launchSelectedPackage(el.dataset.pkg, el.dataset.name);
-          }
-        };
-      });
-    }
-
-    function setPickerFocus(idx) {
-      if (!pickerItems.length) return;
-      pickerFocusIdx = (idx + pickerItems.length) % pickerItems.length;
-      pickerItems.forEach((el, i) => {
-        el.classList.toggle("picker-focused", i === pickerFocusIdx);
-      });
-      pickerItems[pickerFocusIdx].focus({ preventScroll: true });
-    }
-
-    function openAppPicker(mode, focusBackIdx) {
-      pickerMode = mode === "movies" ? "movies" : "tv";
-      returnFocusIndex = typeof focusBackIdx === "number" ? focusBackIdx : 1;
-      updatePickerTexts();
-      renderAppCards(pickerMode);
-      isTvPickerOpen = true;
-      miniVideo.pause();
-      tvPickerModal.classList.add("active");
-      setPickerFocus(0);
-    }
-
-    function openTvPicker() {
-      openAppPicker("tv", 1);
-    }
-
-    function openMoviePicker() {
-      openAppPicker("movies", 2);
-    }
-
-    function closeTvPicker() {
-      if (!isTvPickerOpen) return;
-      isTvPickerOpen = false;
-      tvPickerModal.classList.remove("active");
-      pickerItems.forEach(el => el.classList.remove("picker-focused"));
-      if (!isLauncherPaused && activePromos.length) {
-        miniVideo.play().catch(() => {});
-      }
-      setFocus(returnFocusIndex);
-    }
-
-    function launchSelectedPackage(pkg, name) {
-      closeTvPicker();
-      if (pickerMode === "movies") {
-        if (window.AndroidBridge && typeof window.AndroidBridge.launchApp === "function") {
-          window.AndroidBridge.launchApp(pkg, name, roomCode);
-          return;
-        }
-        if (window.AndroidBridge && typeof window.AndroidBridge.launchTvApp === "function") {
-          window.AndroidBridge.launchTvApp(pkg, name, roomCode);
-          return;
-        }
-      } else {
-        if (window.AndroidBridge && typeof window.AndroidBridge.launchTvApp === "function") {
-          window.AndroidBridge.launchTvApp(pkg, name, roomCode);
-          return;
-        }
-        if (window.AndroidBridge && typeof window.AndroidBridge.launchApp === "function") {
-          window.AndroidBridge.launchApp(pkg, name, roomCode);
-          return;
-        }
-      }
-      showToast(`[Phòng ${roomCode}] Mở ${name} (${pkg})`);
-    }
-
-    function updateClock() {
-      const now = new Date();
-      const loc = I18N[currentLang]?.locale || "en-US";
-      const dateStr = now.toLocaleDateString(loc, {
-        weekday: "long",
-        month: "long",
-        day: "numeric"
-      });
-      const timeStr = now.toLocaleTimeString(loc, {
-        hour: "numeric",
-        minute: "2-digit",
-        hour12: true
-      });
-
-      document.getElementById("rightDateText").textContent = dateStr;
-      document.getElementById("clockTime").textContent = timeStr;
-    }
-
-    function playMiniPromoAt(index) {
-      if (!activePromos.length) {
-        miniVideo.style.display = "none";
-        promoFallback.style.display = "flex";
-        promoTitleEl.textContent = "Promotions";
-        return;
-      }
-
-      currentPromoIdx = index % activePromos.length;
-      const item = activePromos[currentPromoIdx];
-      promoFallback.style.display = "none";
-      miniVideo.style.display = "block";
-      promoTitleEl.textContent = item.title || `Promo #${currentPromoIdx + 1}`;
-
-      miniVideo.muted = true;
-      if (miniVideo.src !== item.url) {
-        miniVideo.src = item.url;
-        miniVideo.load();
-      }
-      if (!isLauncherPaused && !isTvPickerOpen && !isFullscreenPromo) {
-        miniVideo.play().catch(() => {});
-      }
-    }
-
-    miniVideo.addEventListener("ended", () => {
-      playMiniPromoAt(currentPromoIdx + 1);
-    });
-
-    miniVideo.addEventListener("error", () => {
-      if (activePromos.length > 1) {
-        setTimeout(() => playMiniPromoAt(currentPromoIdx + 1), 1500);
-      }
-    });
-
-    function openFullscreenPromo() {
-      if (!activePromos.length) {
-        showToast("Chưa có clip quảng cáo để phát toàn màn hình.");
-        return;
-      }
-      isFullscreenPromo = true;
-      miniVideo.pause();
-
-      const item = activePromos[currentPromoIdx % activePromos.length];
-      fullVideo.src = item.url;
-      fullVideo.currentTime = miniVideo.currentTime || 0;
-      fullVideo.muted = false;
-      document.getElementById("fullscreenPromo").classList.add("active");
-      fullVideo.load();
-      fullVideo.play().catch(() => {
-        fullVideo.muted = true;
-        fullVideo.play().catch(() => {});
-      });
-    }
-
-    function closeFullscreenPromo() {
-      if (!isFullscreenPromo) return;
-      isFullscreenPromo = false;
-      fullVideo.pause();
-      fullVideo.removeAttribute("src");
-      fullVideo.load();
-      document.getElementById("fullscreenPromo").classList.remove("active");
-      miniVideo.muted = true;
-      if (!isLauncherPaused) {
-        miniVideo.play().catch(() => {});
-      }
-    }
-
-    window.handleAndroidBack = function() {
-      if (isFullscreenPromo) {
-        closeFullscreenPromo();
-        return true;
-      }
-      if (isTvPickerOpen) {
-        closeTvPicker();
-        return true;
-      }
-      return false;
-    };
-
-    window.onLauncherPause = function() {
-      isLauncherPaused = true;
-      miniVideo.pause();
-      if (isFullscreenPromo) {
-        fullVideo.pause();
-      }
-    };
-
-    window.onLauncherResume = function() {
-      isLauncherPaused = false;
-      updateClock();
-      syncFromCloud();
-      if (!isTvPickerOpen && !isFullscreenPromo && activePromos.length) {
-        miniVideo.play().catch(() => {});
-      }
-    };
-
-    fullVideo.addEventListener("ended", () => {
-      if (!activePromos.length) return;
-      currentPromoIdx = (currentPromoIdx + 1) % activePromos.length;
-      const item = activePromos[currentPromoIdx];
-      fullVideo.src = item.url;
-      fullVideo.load();
-      fullVideo.play().catch(() => {});
-    });
-
-    function applyStateToUI(state) {
-      if (!state || typeof state !== "object") return;
-      const prevFocus = focusIndex;
-      const record = state.room || {};
-      const dispRoom = String(record.room || roomCode).trim();
-
-      if (!manualLangOverride && record.lang && I18N[record.lang]) {
-        currentLang = record.lang;
-      }
-
-      const dict = I18N[currentLang] || I18N.en;
-      const rawGuest = String(record.guestName || "").trim();
-      const guestDisplay =
-        record.status === "vacant" || !rawGuest
-          ? dict.defaultGuest
-          : rawGuest;
-
-      applyHotelBrand(record, state);
-
-     const formattedGuest = escapeHtml(guestDisplay)
-  .split(/\r?\n/)
-  .map(line => line.trim())
-  .filter(Boolean)
-  .join("<br>");
-
-document.getElementById("welcomeHeading").innerHTML =
-  `${escapeHtml(dict.welcomePrefix)}<br>${formattedGuest || escapeHtml(dict.defaultGuest)}`;
-      document.getElementById("roomSubText").textContent = dict.formatRoom(dispRoom);
-
-      applyWifiInfo(record, state, dict);
-
-      const bgCandidate =
-        state.bgImage ||
-        state.backgroundUrl ||
-        state.bgUrl ||
-        record.bgImage ||
-        record.backgroundUrl ||
-        "";
-      applyBackgroundImage(bgCandidate);
-
-      document.getElementById("lblTv").textContent = dict.tv;
-      document.getElementById("lblMovies").textContent = dict.movies;
-      document.getElementById("lblServices").textContent = dict.services;
-      document.getElementById("lblRoomService").textContent = dict.roomService;
-      document.getElementById("promoHint").textContent = dict.promoHint;
-      document.getElementById("fullscreenHint").textContent = dict.fsHint;
-      if (isTvPickerOpen) {
-        updatePickerTexts();
-      }
-
-      document.getElementById("langEn").classList.toggle("active-lang", currentLang === "en");
-      document.getElementById("langJa").classList.toggle("active-lang", currentLang === "ja");
-      document.getElementById("langZh").classList.toggle("active-lang", currentLang === "zh");
-      document.getElementById("langKo").classList.toggle("active-lang", currentLang === "ko");
-
-      const tempMain = record.temp ?? 22;
-      const tempLow = record.tempLow ?? 18;
-      document.getElementById("weatherMain").textContent = `${tempMain}°C`;
-      document.getElementById("weatherHigh").textContent = `${tempMain}°C`;
-      document.getElementById("weatherLow").textContent = `(${tempLow})`;
-
-      const list = Array.isArray(state.promos)
-        ? state.promos.filter(p => p && p.active !== false && p.url && p.url.trim())
-        : [];
-      const sig = JSON.stringify(list.map(p => p.url));
-      if (sig !== lastPromoSignature) {
-        lastPromoSignature = sig;
-        activePromos = list;
-        playMiniPromoAt(0);
-      }
-
-      updateClock();
-      if (!isTvPickerOpen && !isFullscreenPromo) {
-        setFocus(prevFocus);
-      }
-    }
-
-    async function syncFromCloud() {
-      if (isLauncherPaused || isSyncing) return;
-      isSyncing = true;
+    function saveLocalSettings() {
       try {
-        const res = await fetch(`${API_BASE}/api/state?room=${encodeURIComponent(roomCode)}&_t=${Date.now()}`, {
-          cache: "no-store"
-        });
+        localStorage.setItem(LOCAL_SETTINGS_KEY, JSON.stringify({
+          wifiName: wifiSettings.wifiName || "",
+          wifiPass: wifiSettings.wifiPass || "",
+          hotelName: wifiSettings.hotelName || "",
+          hotelLogo: wifiSettings.hotelLogo || "",
+          backgrounds: backgroundsData
+        }));
+      } catch (_e) {}
+    }
+
+    function loadLocalSettingsFallback() {
+      try {
+        const raw = localStorage.getItem(LOCAL_SETTINGS_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        wifiSettings.wifiName = parsed.wifiName || "";
+        wifiSettings.wifiPass = parsed.wifiPass || "";
+        wifiSettings.hotelName = parsed.hotelName || "";
+        wifiSettings.hotelLogo = parsed.hotelLogo || "";
+        if (Array.isArray(parsed.backgrounds)) {
+          backgroundsData = parsed.backgrounds;
+        }
+      } catch (_e) {}
+    }
+
+    function syncSettingsInputsFromState() {
+      document.getElementById("wifiNameInput").value = wifiSettings.wifiName || "";
+      document.getElementById("wifiPassInput").value = wifiSettings.wifiPass || "";
+      document.getElementById("hotelNameInput").value = wifiSettings.hotelName || "";
+      document.getElementById("hotelLogoInput").value = wifiSettings.hotelLogo || "";
+    }
+
+    function getActiveBgUrl() {
+      const found = backgroundsData.find(b => b && b.active !== false && String(b.url || "").trim());
+      return found ? String(found.url).trim() : "";
+    }
+
+    async function loadFromCloud() {
+      loadLocalSettingsFallback();
+      try {
+        const res = await fetch(`${API_BASE}/api/state`, { cache: "no-store" });
         const data = await res.json();
         if (data && data.ok) {
-          localStorage.setItem(CACHE_KEY, JSON.stringify(data));
-          applyStateToUI(data);
-        }
-      } catch (e) {
-      } finally {
-        isSyncing = false;
-      }
-    }
+          roomsData = Array.isArray(data.rooms) && data.rooms.length ? data.rooms : createDefault50Rooms();
+          promosData = Array.isArray(data.promos) ? data.promos : [];
 
-    window.syncFromCloud = syncFromCloud;
-
-    function triggerAction(action) {
-      if (action === "lang") {
-        manualLangOverride = true;
-        const nextIdx = (LANG_ORDER.indexOf(currentLang) + 1) % LANG_ORDER.length;
-        currentLang = LANG_ORDER[nextIdx];
-        let cachedObj = null;
-        try {
-          cachedObj = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
-        } catch (e) {}
-        if (cachedObj) applyStateToUI(cachedObj);
-        else updateClock();
-        return;
-      }
-
-      if (action === "tv") {
-        openTvPicker();
-        return;
-      }
-
-      if (action === "movies") {
-        openMoviePicker();
-        return;
-      }
-
-      if (action === "promo") {
-        openFullscreenPromo();
-        return;
-      }
-
-      if (window.AndroidBridge && typeof window.AndroidBridge.onMenuSelect === "function") {
-        window.AndroidBridge.onMenuSelect(action, roomCode);
-        return;
-      }
-
-      const names = {
-        services: "HOTEL SERVICES (Tiện ích khách sạn)",
-        roomservice: "ROOM SERVICE (Đặt dịch vụ phòng)"
-      };
-      showToast(`[Phòng ${roomCode}] → ${names[action] || action}`);
-    }
-
-    const navItems = Array.from(document.querySelectorAll(".tv-nav"));
-    let focusIndex = 1;
-
-    function setFocus(idx) {
-      focusIndex = (idx + navItems.length) % navItems.length;
-      navItems.forEach((el, i) => {
-        el.classList.toggle("tv-focused", i === focusIndex);
-      });
-      navItems[focusIndex].focus({ preventScroll: true });
-    }
-
-    navItems.forEach((el, idx) => {
-      el.addEventListener("click", () => {
-        setFocus(idx);
-        triggerAction(el.dataset.action);
-      });
-      el.addEventListener("mouseenter", () => setFocus(idx));
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (isFullscreenPromo) {
-        e.preventDefault();
-        closeFullscreenPromo();
-        return;
-      }
-
-      if (isTvPickerOpen) {
-        e.preventDefault();
-        if (e.key === "Escape" || e.keyCode === 4 || e.keyCode === 27) {
-          closeTvPicker();
-        } else if (e.key === "ArrowRight" || e.keyCode === 22 || e.key === "ArrowDown" || e.keyCode === 20) {
-          setPickerFocus(pickerFocusIdx + 1);
-        } else if (e.key === "ArrowLeft" || e.keyCode === 21 || e.keyCode === 19) {
-          setPickerFocus(pickerFocusIdx - 1);
-        } else if (e.key === "Enter" || e.keyCode === 23 || e.keyCode === 13) {
-          const cur = pickerItems[pickerFocusIdx];
-          if (cur && cur.dataset.cancel === "1") {
-            closeTvPicker();
-          } else if (cur) {
-            launchSelectedPackage(cur.dataset.pkg, cur.dataset.name);
+          if (Array.isArray(data.backgrounds) && data.backgrounds.length) {
+            backgroundsData = data.backgrounds;
+          } else if (data.bgImage) {
+            backgroundsData = [{ title: "Ảnh nền khách sạn", url: String(data.bgImage), active: true }];
           }
+
+          const cloudWifiName = data.wifiName || data.wifiSsid || (data.room && (data.room.wifiName || data.room.wifiSsid));
+          const cloudWifiPass = data.wifiPass || data.wifiPassword || (data.room && (data.room.wifiPass || data.room.wifiPassword));
+          if (cloudWifiName !== undefined || cloudWifiPass !== undefined) {
+            wifiSettings.wifiName = String(cloudWifiName || "");
+            wifiSettings.wifiPass = String(cloudWifiPass || "");
+          }
+
+          if (data.hotelName !== undefined) {
+            wifiSettings.hotelName = String(data.hotelName || "");
+          }
+          if (data.hotelLogo !== undefined) {
+            wifiSettings.hotelLogo = String(data.hotelLogo || "");
+          }
+
+          saveLocalSettings();
+          syncSettingsInputsFromState();
+          renderRooms();
+          renderPromos();
+          renderBackgrounds();
+          notify("Đã tải dữ liệu mới nhất từ Cloudflare.");
+          return;
         }
-        return;
-      }
+      } catch (e) {}
 
-      if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Enter"].includes(e.key) || e.keyCode === 23) {
-        e.preventDefault();
-      }
+      if (!roomsData.length) roomsData = createDefault50Rooms();
+      syncSettingsInputsFromState();
+      renderRooms();
+      renderPromos();
+      renderBackgrounds();
+      notify("Chưa kết nối được Worker — kiểm tra lại API_BASE.");
+    }
 
-      if (e.key === "ArrowRight" || e.keyCode === 22) {
-        setFocus(focusIndex + 1);
-      } else if (e.key === "ArrowLeft" || e.keyCode === 21) {
-        setFocus(focusIndex - 1);
-      } else if (e.key === "ArrowDown" || e.keyCode === 20) {
-        if (focusIndex === 0) setFocus(1);
-      } else if (e.key === "ArrowUp" || e.keyCode === 19) {
-        if (focusIndex >= 1) setFocus(0);
-      } else if (e.key === "Enter" || e.keyCode === 23 || e.keyCode === 13) {
-        triggerAction(navItems[focusIndex].dataset.action);
+    async function pushRooms(msg = "Đã lưu dữ liệu 50 phòng lên Cloudflare.") {
+      try {
+        const res = await fetch(`${API_BASE}/api/rooms`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Admin-Pin": getPin()
+          },
+          body: JSON.stringify({ rooms: roomsData })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          notify(data.error || "Lưu phòng thất bại.");
+          return;
+        }
+        notify(msg);
+      } catch (e) {
+        notify("Lỗi mạng khi lưu lên Cloudflare.");
       }
+    }
+
+    async function pushPromos() {
+      try {
+        const res = await fetch(`${API_BASE}/api/promos`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Admin-Pin": getPin()
+          },
+          body: JSON.stringify({ promos: promosData })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          notify(data.error || "Lưu clip thất bại.");
+          return;
+        }
+        notify("Đã cập nhật danh sách clip quảng cáo chung.");
+      } catch (e) {
+        notify("Lỗi mạng khi lưu clip.");
+      }
+    }
+
+    async function pushSettings() {
+      wifiSettings.wifiName = document.getElementById("wifiNameInput").value.trim();
+      wifiSettings.wifiPass = document.getElementById("wifiPassInput").value.trim();
+      wifiSettings.hotelName = document.getElementById("hotelNameInput").value.trim();
+      wifiSettings.hotelLogo = document.getElementById("hotelLogoInput").value.trim();
+      saveLocalSettings();
+
+      const payload = {
+        wifiName: wifiSettings.wifiName,
+        wifiPass: wifiSettings.wifiPass,
+        bgImage: getActiveBgUrl(),
+        backgrounds: backgroundsData,
+        hotelName: wifiSettings.hotelName,
+        hotelLogo: wifiSettings.hotelLogo
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/api/settings`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Admin-Pin": getPin()
+          },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          notify(data.error || "Đã lưu cục bộ; kiểm tra route /api/settings trên Worker.");
+          return;
+        }
+        notify("Đã lưu tên/logo, ảnh nền & Wi-Fi lên Cloudflare.");
+      } catch (e) {
+        notify("Đã lưu cục bộ; lỗi mạng khi gửi lên Worker.");
+      }
+    }
+
+    function renderRooms() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filter = document.getElementById("filterStatus").value;
+      const tbody = document.getElementById("roomsBody");
+      tbody.innerHTML = "";
+
+      const occupiedCount = roomsData.filter(r => r.status === "occupied" && r.guestName.trim()).length;
+      document.getElementById("statsText").textContent =
+        `Có khách: ${occupiedCount} | Trống: ${roomsData.length - occupiedCount}`;
+
+      const filtered = roomsData.filter(item => {
+        const isOccupied = item.status === "occupied" && item.guestName.trim() !== "";
+        if (filter === "occupied" && !isOccupied) return false;
+        if (filter === "vacant" && isOccupied) return false;
+        if (q) {
+          return String(item.room).toLowerCase().includes(q) ||
+                 String(item.guestName || "").toLowerCase().includes(q);
+        }
+        return true;
+      });
+
+      filtered.forEach(item => {
+        const isOccupied = item.status === "occupied" && item.guestName.trim() !== "";
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><span class="room-badge">P.${item.room}</span></td>
+          <td>
+            <span class="status-tag ${isOccupied ? "status-occupied" : "status-vacant"}">
+              ${isOccupied ? "Có khách" : "Trống"}
+            </span>
+          </td>
+          <td>
+            <textarea rows="2" class="guest-textarea guest-input" data-room="${item.room}"
+              placeholder="Khách 1&#10;Khách 2">${escapeAttr(item.guestName)}</textarea>
+          </td>
+          <td>
+            <select class="lang-select" data-room="${item.room}">
+              <option value="en" ${item.lang === "en" ? "selected" : ""}>English</option>
+              <option value="ja" ${item.lang === "ja" ? "selected" : ""}>日本語</option>
+              <option value="zh" ${item.lang === "zh" ? "selected" : ""}>中文</option>
+              <option value="ko" ${item.lang === "ko" ? "selected" : ""}>한국어</option>
+            </select>
+          </td>
+          <td>
+            <div class="actions-cell">
+              <button class="btn-primary btn-sm btn-save-one" data-room="${item.room}">Lưu</button>
+              <button class="btn-warning btn-sm btn-checkout" data-room="${item.room}">Trả phòng</button>
+              <button class="btn-secondary btn-sm btn-view" data-room="${item.room}">Xem TV</button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll(".guest-input").forEach(inp => {
+        inp.addEventListener("input", e => {
+          const target = roomsData.find(r => String(r.room) === String(e.target.dataset.room));
+          if (target) {
+            target.guestName = e.target.value;
+            target.status = e.target.value.trim() ? "occupied" : "vacant";
+          }
+        });
+      });
+
+      tbody.querySelectorAll(".lang-select").forEach(sel => {
+        sel.addEventListener("change", e => {
+          const target = roomsData.find(r => String(r.room) === String(e.target.dataset.room));
+          if (target) {
+            target.lang = e.target.value;
+            pushRooms(`Đã đổi ngôn ngữ phòng ${e.target.dataset.room}.`);
+          }
+        });
+      });
+
+      tbody.querySelectorAll(".btn-save-one").forEach(btn => {
+        btn.addEventListener("click", e => {
+          renderRooms();
+          pushRooms(`Đã cập nhật lời chào phòng ${e.target.dataset.room}.`);
+        });
+      });
+
+      tbody.querySelectorAll(".btn-checkout").forEach(btn => {
+        btn.addEventListener("click", e => {
+          const code = e.target.dataset.room;
+          const target = roomsData.find(r => String(r.room) === String(code));
+          if (target) {
+            target.guestName = "";
+            target.status = "vacant";
+            renderRooms();
+            pushRooms(`Đã trả phòng ${code}.`);
+          }
+        });
+      });
+
+      tbody.querySelectorAll(".btn-view").forEach(btn => {
+        btn.addEventListener("click", e => {
+          window.open(`tv-home.html?room=${encodeURIComponent(e.target.dataset.room)}`, "_blank");
+        });
+      });
+    }
+
+    function renderPromos() {
+      const tbody = document.getElementById("promosBody");
+      tbody.innerHTML = "";
+
+      promosData.forEach((p, idx) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>#${idx + 1}</strong></td>
+          <td>
+            <input type="text" class="full-input promo-title" data-idx="${idx}"
+              value="${escapeAttr(p.title)}" placeholder="VD: Spa & Dining Offer" />
+          </td>
+          <td>
+            <input type="text" class="full-input promo-url" data-idx="${idx}"
+              value="${escapeAttr(p.url)}" placeholder="https://pub-xxxx.r2.dev/promo1.mp4" />
+          </td>
+          <td>
+            <select class="promo-active" data-idx="${idx}">
+              <option value="1" ${p.active !== false ? "selected" : ""}>Đang bật</option>
+              <option value="0" ${p.active === false ? "selected" : ""}>Tạm tắt</option>
+            </select>
+          </td>
+          <td>
+            <button class="btn-danger btn-sm promo-del" data-idx="${idx}">Xóa</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll(".promo-title").forEach(inp => {
+        inp.addEventListener("input", e => {
+          promosData[Number(e.target.dataset.idx)].title = e.target.value;
+        });
+      });
+      tbody.querySelectorAll(".promo-url").forEach(inp => {
+        inp.addEventListener("input", e => {
+          promosData[Number(e.target.dataset.idx)].url = e.target.value.trim();
+        });
+      });
+      tbody.querySelectorAll(".promo-active").forEach(sel => {
+        sel.addEventListener("change", e => {
+          promosData[Number(e.target.dataset.idx)].active = e.target.value === "1";
+        });
+      });
+      tbody.querySelectorAll(".promo-del").forEach(btn => {
+        btn.addEventListener("click", e => {
+          promosData.splice(Number(e.target.dataset.idx), 1);
+          renderPromos();
+        });
+      });
+    }
+
+    function renderBackgrounds() {
+      const tbody = document.getElementById("backgroundsBody");
+      tbody.innerHTML = "";
+
+      backgroundsData.forEach((b, idx) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>#${idx + 1}</strong></td>
+          <td>
+            <input type="text" class="full-input bg-title" data-idx="${idx}"
+              value="${escapeAttr(b.title)}" placeholder="VD: Sảnh Khách Sạn" />
+          </td>
+          <td>
+            <input type="text" class="full-input bg-url" data-idx="${idx}"
+              value="${escapeAttr(b.url)}" placeholder="https://pub-xxxx.r2.dev/bg-hotel.jpg" />
+          </td>
+          <td>
+            <select class="bg-active" data-idx="${idx}">
+              <option value="1" ${b.active !== false ? "selected" : ""}>Đang bật</option>
+              <option value="0" ${b.active === false ? "selected" : ""}>Tạm tắt</option>
+            </select>
+          </td>
+          <td>
+            <button class="btn-danger btn-sm bg-del" data-idx="${idx}">Xóa</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll(".bg-title").forEach(inp => {
+        inp.addEventListener("input", e => {
+          backgroundsData[Number(e.target.dataset.idx)].title = e.target.value;
+        });
+      });
+      tbody.querySelectorAll(".bg-url").forEach(inp => {
+        inp.addEventListener("input", e => {
+          backgroundsData[Number(e.target.dataset.idx)].url = e.target.value.trim();
+        });
+      });
+      tbody.querySelectorAll(".bg-active").forEach(sel => {
+        sel.addEventListener("change", e => {
+          backgroundsData[Number(e.target.dataset.idx)].active = e.target.value === "1";
+        });
+      });
+      tbody.querySelectorAll(".bg-del").forEach(btn => {
+        btn.addEventListener("click", e => {
+          backgroundsData.splice(Number(e.target.dataset.idx), 1);
+          renderBackgrounds();
+        });
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
     });
 
-    document.getElementById("fullscreenPromo").addEventListener("click", closeFullscreenPromo);
+    document.getElementById("searchInput").addEventListener("input", renderRooms);
+    document.getElementById("filterStatus").addEventListener("change", renderRooms);
+    document.getElementById("saveRoomsBtn").addEventListener("click", () => {
+      renderRooms();
+      pushRooms();
+    });
+    document.getElementById("init50Btn").addEventListener("click", () => {
+      roomsData = createDefault50Rooms();
+      renderRooms();
+      pushRooms("Đã khởi tạo 50 phòng mẫu lên Cloudflare.");
+    });
 
-    try {
-      const initialCached = localStorage.getItem(CACHE_KEY);
-      if (initialCached) applyStateToUI(JSON.parse(initialCached));
-    } catch (e) {}
+    document.getElementById("addPromoBtn").addEventListener("click", () => {
+      promosData.push({ title: "Hotel Promotion", url: "", active: true });
+      renderPromos();
+    });
+    document.getElementById("savePromosBtn").addEventListener("click", pushPromos);
 
-    updateClock();
-    setFocus(1);
-    syncFromCloud();
-    setInterval(() => { if (!isLauncherPaused) updateClock(); }, 15000);
-    setInterval(syncFromCloud, 15000);
+    document.getElementById("addBgBtn").addEventListener("click", () => {
+      backgroundsData.push({ title: "Ảnh nền khách sạn", url: "", active: true });
+      renderBackgrounds();
+    });
+    document.getElementById("hotelNameInput").addEventListener("input", e => {
+      wifiSettings.hotelName = e.target.value;
+    });
+    document.getElementById("hotelLogoInput").addEventListener("input", e => {
+      wifiSettings.hotelLogo = e.target.value.trim();
+    });
+    document.getElementById("wifiNameInput").addEventListener("input", e => {
+      wifiSettings.wifiName = e.target.value;
+    });
+    document.getElementById("wifiPassInput").addEventListener("input", e => {
+      wifiSettings.wifiPass = e.target.value;
+    });
+    document.getElementById("saveSettingsBtn").addEventListener("click", pushSettings);
+
+    document.getElementById("reloadCloudBtn").addEventListener("click", loadFromCloud);
+
+    const savedPin = localStorage.getItem(PIN_KEY);
+    if (savedPin) document.getElementById("pinInput").value = savedPin;
+
+    loadFromCloud();
   </script>
 </body>
 </html>
