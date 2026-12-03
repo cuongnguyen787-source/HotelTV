@@ -1108,6 +1108,22 @@
       serviceSlideCounter.textContent = `${currentServiceSlideIdx + 1} / ${serviceSlides.length}`;
     }
 
+    currentServiceSlideIdx = ((index % serviceSlides.length) + serviceSlides.length) % serviceSlides.length;
+      const cur = serviceSlides[currentServiceSlideIdx];
+      serviceSlideEmpty.style.display = "none";
+      serviceSlideImg.style.display = "block";
+      serviceSlideImg.src = cur.url;
+      serviceSlideTitle.textContent = `${dict.services} — ${cur.title}`;
+      serviceSlideCounter.textContent = `${currentServiceSlideIdx + 1} / ${serviceSlides.length}`;
+    }
+
+    serviceSlideImg.onerror = () => {
+      serviceSlideImg.style.display = "none";
+      serviceSlideEmpty.style.display = "block";
+      serviceSlideEmpty.textContent = "Đang tải lại ảnh slide... (Bấm Trái/Phải để chuyển trang)";
+    };
+
+    function openServiceSlides(focusBackIdx = 3) {
     function openServiceSlides(focusBackIdx = 3) {
       returnFocusIndex = typeof focusBackIdx === "number" ? focusBackIdx : 3;
       isServiceSlideOpen = true;
