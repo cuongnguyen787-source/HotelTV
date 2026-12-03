@@ -1096,19 +1096,11 @@
         serviceSlideImg.style.display = "none";
         serviceSlideImg.removeAttribute("src");
         serviceSlideEmpty.style.display = "block";
+        serviceSlideEmpty.textContent = "Chưa có ảnh slide dịch vụ khách sạn.";
         return;
       }
 
       currentServiceSlideIdx = ((index % serviceSlides.length) + serviceSlides.length) % serviceSlides.length;
-      const cur = serviceSlides[currentServiceSlideIdx];
-      serviceSlideEmpty.style.display = "none";
-      serviceSlideImg.style.display = "block";
-      serviceSlideImg.src = cur.url;
-      serviceSlideTitle.textContent = `${dict.services} — ${cur.title}`;
-      serviceSlideCounter.textContent = `${currentServiceSlideIdx + 1} / ${serviceSlides.length}`;
-    }
-
-    currentServiceSlideIdx = ((index % serviceSlides.length) + serviceSlides.length) % serviceSlides.length;
       const cur = serviceSlides[currentServiceSlideIdx];
       serviceSlideEmpty.style.display = "none";
       serviceSlideImg.style.display = "block";
@@ -1123,7 +1115,6 @@
       serviceSlideEmpty.textContent = "Đang tải lại ảnh slide... (Bấm Trái/Phải để chuyển trang)";
     };
 
-    function openServiceSlides(focusBackIdx = 3) {
     function openServiceSlides(focusBackIdx = 3) {
       returnFocusIndex = typeof focusBackIdx === "number" ? focusBackIdx : 3;
       isServiceSlideOpen = true;
@@ -1613,7 +1604,7 @@
         e.preventDefault();
         if (e.key === "Escape" || e.keyCode === 4 || e.keyCode === 27) {
           closeTvPicker();
-        } else if (e.key === "ArrowRight" || e.keyCode === 22 || e.key === "ArrowDown" || e.keyCode === 20) {
+        } else if (e.key === "ArrowRight" || e.keyCode === 22 || e.keyCode === 20) {
           setPickerFocus(pickerFocusIdx + 1);
         } else if (e.key === "ArrowLeft" || e.keyCode === 21 || e.keyCode === 19) {
           setPickerFocus(pickerFocusIdx - 1);
