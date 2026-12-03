@@ -349,7 +349,7 @@
     const API_BASE = "https://hotel-tv-api.cuongnguyen787.workers.dev";
     const PIN_KEY = "hotel_admin_pin_v1";
     const LOCAL_SETTINGS_KEY = "hotel_admin_settings_v1";
-    const VALID_LANGS = ["fr", "en", "es", "it"];
+    const VALID_LANGS = ["fr", "en", "es", "it", "ja", "zh"];
 
     const DEFAULT_SERVICE_SLIDES = [
       { title: "La Spa - Menu & Price", url: "https://pub-56a5933ad4f348359d6e7b9b86f96055.r2.dev/lalita/lalita-la-spa-01.jpg", active: true },
@@ -637,6 +637,8 @@
               <option value="en" ${curLang === "en" ? "selected" : ""}>English</option>
               <option value="es" ${curLang === "es" ? "selected" : ""}>Español</option>
               <option value="it" ${curLang === "it" ? "selected" : ""}>Italiano</option>
+              <option value="ja" ${curLang === "ja" ? "selected" : ""}>日本語</option>
+              <option value="zh" ${curLang === "zh" ? "selected" : ""}>中文</option>
             </select>
           </td>
           <td>
