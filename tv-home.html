@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -27,7 +27,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      font-family: "Segoe UI", Roboto, "Noto Sans JP", "Noto Sans SC", "Noto Sans KR", Arial, sans-serif;
+      font-family: "Segoe UI", Roboto, "Noto Sans JP", "Noto Sans SC", Arial, sans-serif;
       color: var(--text-main);
       background: radial-gradient(circle at 20% 25%, #2c1c12 0%, var(--bg-top) 45%, var(--bg-bottom) 100%);
     }
@@ -230,7 +230,7 @@
       border: 1px solid transparent;
       background: rgba(20, 12, 8, 0.25);
       color: var(--text-muted);
-      font-size: clamp(13px, 1.1vw, 16px);
+      font-size: clamp(12px, 1.02vw, 15px);
       cursor: pointer;
       transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
     }
@@ -492,7 +492,6 @@
       cursor: pointer;
     }
 
-    /* Modal Slide Ảnh Hotel Services */
     .service-slide-modal {
       position: fixed;
       inset: 0;
@@ -656,8 +655,8 @@
           <img id="hotelLogoImg" class="hotel-logo-img" alt="Hotel Logo" />
           <span id="hotelBrandName" class="hotel-brand-name">HOTEL</span>
         </div>
-        <h1 id="welcomeHeading" class="welcome-title">Welcome<br>Guest</h1>
-        <div id="roomSubText" class="welcome-room">Room 101</div>
+        <h1 id="welcomeHeading" class="welcome-title">Bienvenue<br>Invité</h1>
+        <div id="roomSubText" class="welcome-room">Chambre 101</div>
         <div id="wifiBox" class="wifi-info">
           <svg viewBox="0 0 24 24">
             <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
@@ -671,7 +670,7 @@
 
       <div class="meta-box">
         <div class="clock-line">
-          <span id="rightDateText">Tuesday, November 24</span>
+          <span id="rightDateText">Mardi 24 novembre</span>
           <span id="clockTime" class="time-strong">9:00 PM</span>
         </div>
 
@@ -689,13 +688,17 @@
         </div>
 
         <button id="langBtn" class="lang-switch tv-nav" data-action="lang">
-          <span id="langEn" class="active-lang">English</span>
+          <span id="langFr" class="active-lang">Français</span>
+          <span>/</span>
+          <span id="langEn">English</span>
+          <span>/</span>
+          <span id="langEs">Español</span>
+          <span>/</span>
+          <span id="langIt">Italiano</span>
           <span>/</span>
           <span id="langJa">日本語</span>
           <span>/</span>
           <span id="langZh">中文</span>
-          <span>/</span>
-          <span id="langKo">한국어</span>
         </button>
       </div>
     </div>
@@ -706,7 +709,7 @@
           <rect x="10" y="18" width="44" height="32" rx="4"></rect>
           <path d="M22 8l10 10 10-10"></path>
         </svg>
-        <span id="lblTv" class="menu-label">TV CHANNELS</span>
+        <span id="lblTv" class="menu-label">CHAÎNES TV</span>
       </button>
 
       <button class="menu-card tv-nav" data-action="movies">
@@ -715,7 +718,7 @@
           <path d="M10 26h44"></path>
           <path d="M14 18l6-8h8l-6 8M28 18l6-8h8l-6 8M42 18l6-8h4l-6 8"></path>
         </svg>
-        <span id="lblMovies" class="menu-label">MOVIES</span>
+        <span id="lblMovies" class="menu-label">FILMS</span>
       </button>
 
       <button class="menu-card tv-nav" data-action="services">
@@ -723,7 +726,7 @@
           <path d="M14 44a18 18 0 0 1 36 0Z"></path>
           <path d="M32 22v4M26 22h12M10 48h44"></path>
         </svg>
-        <span id="lblServices" class="menu-label">HOTEL SERVICES</span>
+        <span id="lblServices" class="menu-label">SERVICES HÔTEL</span>
       </button>
 
       <button class="menu-card tv-nav" data-action="roomservice">
@@ -731,7 +734,7 @@
           <path d="M18 14v14a6 6 0 0 0 12 0V14M24 14v36"></path>
           <path d="M42 14v36M42 14c5 0 8 5 8 13v5h-8"></path>
         </svg>
-        <span id="lblRoomService" class="menu-label">ROOM SERVICE</span>
+        <span id="lblRoomService" class="menu-label">SERVICE EN CHAMBRE</span>
       </button>
 
       <button id="promoCard" class="promo-card tv-nav" data-action="promo">
@@ -742,7 +745,7 @@
         </div>
         <div class="promo-badge">
           <span id="promoTitle">Promotions</span>
-          <span id="promoHint">OK: Fullscreen</span>
+          <span id="promoHint">OK: Plein écran</span>
         </div>
       </button>
     </div>
@@ -752,22 +755,22 @@
     <div class="tv-picker-box">
       <div class="tv-picker-header">
         <div>
-          <div id="tvPickerTitle" class="tv-picker-title">Select TV App</div>
-          <div id="tvPickerSub" class="tv-picker-sub">Use D-pad / OK to launch, Back to return</div>
+          <div id="tvPickerTitle" class="tv-picker-title">Choisir l'application TV</div>
+          <div id="tvPickerSub" class="tv-picker-sub">Utilisez les flèches / OK pour lancer, Retour pour fermer</div>
         </div>
       </div>
 
       <div id="tvPickerGrid" class="tv-picker-grid"></div>
 
       <div class="tv-picker-footer">
-        <button type="button" id="tvPickerCancelBtn" class="tv-cancel-btn tv-picker-item" data-cancel="1">Close</button>
+        <button type="button" id="tvPickerCancelBtn" class="tv-cancel-btn tv-picker-item" data-cancel="1">Fermer</button>
       </div>
     </div>
   </div>
 
   <div id="serviceSlideModal" class="service-slide-modal">
     <div class="service-slide-top">
-      <div id="serviceSlideTitle" class="service-slide-title">HOTEL SERVICES</div>
+      <div id="serviceSlideTitle" class="service-slide-title">SERVICES HÔTEL</div>
       <div id="serviceSlideCounter" class="service-slide-counter">1 / 1</div>
     </div>
 
@@ -788,7 +791,7 @@
 
   <div id="fullscreenPromo" class="fullscreen-promo">
     <video id="fullPromoVideo" playsinline preload="metadata"></video>
-    <div id="fullscreenHint" class="fullscreen-hint">Press any key to exit</div>
+    <div id="fullscreenHint" class="fullscreen-hint">Appuyez sur une touche pour quitter</div>
   </div>
 
   <div id="toast" class="toast"></div>
@@ -801,7 +804,7 @@
 
     const BG_ROTATE_INTERVAL_MS = 4000;
 
-    const LANG_ORDER = ["en", "ja", "zh", "ko"];
+    const LANG_ORDER = ["fr", "en", "es", "it", "ja", "zh"];
 
     const DEFAULT_TV_APPS = [
       { pkg: "com.nghenhin24h.vietplaytv", name: "Vietplaytv", icon: "" },
@@ -816,6 +819,24 @@
     ];
 
     const I18N = {
+      fr: {
+        welcomePrefix: "Bienvenue",
+        defaultGuest: "Invité",
+        formatRoom: (r) => `Chambre ${r}`,
+        locale: "fr-FR",
+        tv: "CHAÎNES TV",
+        movies: "FILMS",
+        services: "SERVICES HÔTEL",
+        roomService: "SERVICE EN CHAMBRE",
+        promoHint: "OK: Plein écran",
+        fsHint: "Appuyez sur une touche pour quitter",
+        pickerTitleTv: "Choisir l'application TV",
+        pickerTitleMovies: "Choisir l'application Films & Vidéo",
+        pickerSub: "Utilisez les flèches / OK pour lancer, Retour pour fermer",
+        pickerClose: "Fermer",
+        wifiPrefix: "Wi-Fi",
+        passLabel: "Mot de passe"
+      },
       en: {
         welcomePrefix: "Welcome",
         defaultGuest: "Guest",
@@ -833,6 +854,42 @@
         pickerClose: "Close",
         wifiPrefix: "Wi-Fi",
         passLabel: "Pass"
+      },
+      es: {
+        welcomePrefix: "Bienvenido",
+        defaultGuest: "Huésped",
+        formatRoom: (r) => `Habitación ${r}`,
+        locale: "es-ES",
+        tv: "CANALES DE TV",
+        movies: "PELÍCULAS",
+        services: "SERVICIOS DEL HOTEL",
+        roomService: "SERVICIO DE HABITACIÓN",
+        promoHint: "OK: Pantalla completa",
+        fsHint: "Pulse cualquier tecla para salir",
+        pickerTitleTv: "Seleccionar app de TV",
+        pickerTitleMovies: "Seleccionar app de películas",
+        pickerSub: "Use las flechas / OK para abrir, Atrás para volver",
+        pickerClose: "Cerrar",
+        wifiPrefix: "Wi-Fi",
+        passLabel: "Clave"
+      },
+      it: {
+        welcomePrefix: "Benvenuti",
+        defaultGuest: "Ospite",
+        formatRoom: (r) => `Camera ${r}`,
+        locale: "it-IT",
+        tv: "CANALI TV",
+        movies: "FILM",
+        services: "SERVIZI HOTEL",
+        roomService: "SERVIZIO IN CAMERA",
+        promoHint: "OK: Schermo intero",
+        fsHint: "Premi un tasto per uscire",
+        pickerTitleTv: "Seleziona app TV",
+        pickerTitleMovies: "Seleziona app film e video",
+        pickerSub: "Usa frecce / OK per avviare, Indietro per chiudere",
+        pickerClose: "Chiudi",
+        wifiPrefix: "Wi-Fi",
+        passLabel: "Password"
       },
       ja: {
         welcomePrefix: "ようこそ",
@@ -869,28 +926,10 @@
         pickerClose: "关闭",
         wifiPrefix: "Wi-Fi",
         passLabel: "密码"
-      },
-      ko: {
-        welcomePrefix: "환영합니다",
-        defaultGuest: "고객님",
-        formatRoom: (r) => `${r}호`,
-        locale: "ko-KR",
-        tv: "TV 채널",
-        movies: "영화·VOD",
-        services: "호텔 안내",
-        roomService: "룸서비스",
-        promoHint: "OK: 전체 화면",
-        fsHint: "아무 키나 눌러 돌아가기",
-        pickerTitleTv: "TV 앱 선택",
-        pickerTitleMovies: "영화·동영상 앱 선택",
-        pickerSub: "방향키 / OK로 실행, 뒤로 가기로 닫기",
-        pickerClose: "닫기",
-        wifiPrefix: "Wi-Fi",
-        passLabel: "비밀번호"
       }
     };
 
-    let currentLang = "en";
+    let currentLang = "fr";
     let manualLangOverride = false;
     let activePromos = [];
     let currentPromoIdx = 0;
@@ -1089,7 +1128,7 @@
     }
 
     function renderServiceSlideAt(index) {
-      const dict = I18N[currentLang] || I18N.en;
+      const dict = I18N[currentLang] || I18N.fr;
       if (!serviceSlides.length) {
         serviceSlideTitle.textContent = dict.services;
         serviceSlideCounter.textContent = "0 / 0";
@@ -1165,7 +1204,7 @@
     }
 
     function updatePickerTexts() {
-      const dict = I18N[currentLang] || I18N.en;
+      const dict = I18N[currentLang] || I18N.fr;
       document.getElementById("tvPickerTitle").textContent =
         pickerMode === "movies" ? dict.pickerTitleMovies : dict.pickerTitleTv;
       document.getElementById("tvPickerSub").textContent = dict.pickerSub;
@@ -1270,7 +1309,7 @@
 
     function updateClock() {
       const now = new Date();
-      const loc = I18N[currentLang]?.locale || "en-US";
+      const loc = I18N[currentLang]?.locale || "fr-FR";
       const dateStr = now.toLocaleDateString(loc, {
         weekday: "long",
         month: "long",
@@ -1405,7 +1444,7 @@
         currentLang = record.lang;
       }
 
-      const dict = I18N[currentLang] || I18N.en;
+      const dict = I18N[currentLang] || I18N.fr;
       const rawGuest = String(record.guestName || "").trim();
       const guestDisplay =
         record.status === "vacant" || !rawGuest
@@ -1463,10 +1502,12 @@
         updatePickerTexts();
       }
 
+      document.getElementById("langFr").classList.toggle("active-lang", currentLang === "fr");
       document.getElementById("langEn").classList.toggle("active-lang", currentLang === "en");
+      document.getElementById("langEs").classList.toggle("active-lang", currentLang === "es");
+      document.getElementById("langIt").classList.toggle("active-lang", currentLang === "it");
       document.getElementById("langJa").classList.toggle("active-lang", currentLang === "ja");
       document.getElementById("langZh").classList.toggle("active-lang", currentLang === "zh");
-      document.getElementById("langKo").classList.toggle("active-lang", currentLang === "ko");
 
       const tempMain = record.temp ?? 22;
       const tempLow = record.tempLow ?? 18;
