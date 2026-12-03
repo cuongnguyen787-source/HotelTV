@@ -79,6 +79,7 @@
       background: #fff;
       padding: 14px 18px;
       border-radius: 12px;
+      margin-top: 14px;
       margin-bottom: 14px;
       display: flex;
       flex-wrap: wrap;
@@ -193,7 +194,7 @@
     <div class="tabs">
       <button class="tab-btn active" data-tab="roomsPanel">1. Lời Chào 50 Phòng</button>
       <button class="tab-btn" data-tab="promosPanel">2. Clip Quảng Cáo Chung (R2)</button>
-      <button class="tab-btn" data-tab="mediaWifiPanel">3. Ảnh Nền & Wi-Fi</button>
+      <button class="tab-btn" data-tab="mediaWifiPanel">3. Ảnh Nền, Wi-Fi & Dịch Vụ</button>
     </div>
 
     <!-- TAB 1: QUẢN LÝ 50 PHÒNG -->
@@ -258,7 +259,7 @@
       </div>
     </div>
 
-    <!-- TAB 3: QUẢN LÝ THƯƠNG HIỆU, ẢNH NỀN KHÁCH SẠN & WI-FI -->
+    <!-- TAB 3: QUẢN LÝ THƯƠNG HIỆU, ẢNH NỀN KHÁCH SẠN, WI-FI & HOTEL SERVICES -->
     <div id="mediaWifiPanel" class="panel">
       <div class="wifi-card">
         <div class="wifi-card-title">Tên & Logo Khách Sạn Trên Màn Hình TV</div>
@@ -314,6 +315,31 @@
           <tbody id="backgroundsBody"></tbody>
         </table>
       </div>
+
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <button id="addServiceBtn" class="btn-primary">+ Thêm ảnh slide Hotel Services</button>
+          <span style="font-size: 13px; color: #4b5563;">Hiện lên khi bấm thẻ <strong>HOTEL SERVICES</strong> trên TV (dùng phím Trái/Phải chuyển trang, Back để đóng).</span>
+        </div>
+        <div class="toolbar-group">
+          <button id="saveServicesBtn" class="btn-success">Lưu slide Hotel Services</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 70px;">STT</th>
+              <th style="width: 240px;">Tiêu đề trang / dịch vụ</th>
+              <th>URL Ảnh Slide (Cloudflare R2)</th>
+              <th style="width: 110px;">Trạng thái</th>
+              <th style="width: 90px;">Xóa</th>
+            </tr>
+          </thead>
+          <tbody id="servicesBody"></tbody>
+        </table>
+      </div>
     </div>
   </div>
 
@@ -324,9 +350,26 @@
     const PIN_KEY = "hotel_admin_pin_v1";
     const LOCAL_SETTINGS_KEY = "hotel_admin_settings_v1";
 
+    const DEFAULT_SERVICE_SLIDES = [
+      { title: "La Spa - Menu & Price", url: "https://pub-56a5933ad4f348359d6e7b9b86f96055.r2.dev/lalita/lalita-la-spa-01.jpg", active: true },
+      { title: "Nhà hàng Hạt Vừng - Trang 1 (Bìa)", url: "https://pub-56a5933ad4f348359d6e7b9b86f96055.r2.dev/lalita/lalita-nha-hang-hat-vung-01.jpg", active: true },
+      { title: "Nhà hàng Hạt Vừng - Trang 2 (Thư ngỏ & Mục lục)", url: "https://pub-56a5933ad4f348359d6e7b9b86f96055.r2.dev/lalita/lalita-nha-hang-hat-vung-02.jpg", active: true },
+      { title: "Nhà hàng Hạt Vừng - Trang 3 (Soup & Salat)", url: "https://pub-56a5933ad4f348359d6e7b9b86f96055.r2.dev/lalita-nha-hang-hat-vung-03.jpg", active: true },
+      { title: "Nhà hàng Hạt Vừng - Trang 4 (Starter)", url: "https://pub-56a5933ad4f348359d6e7b9b86f96055.r2.dev/lalita-nha-hang-hat-vung-04.jpg", active: true },
+      { title: "Nhà hàng Hạt Vừng - Trang 5 (Đặc sản vùng miền & Món chính)", url: "https://pub-56a5933ad4f348359d6e7b9b86f96055.r2.dev/lalita-nha-hang-hat-vung-05.jpg", active: true },
+      { title: "Nhà hàng Hạt Vừng - Trang 6 (Món chính)", url: "https://pub-56a5933ad4f348359d6e7b9b86f96055.r2.dev/lalita-nha-hang-hat-vung-06.jpg", active: true },
+      { title: "Nhà hàng Hạt Vừng - Trang 7 (Pasta, Pizza & Sandwich)", url: "https://pub-56a5933ad4f348359d6e7b9b86f96055.r2.dev/lalita-nha-hang-hat-vung-07.jpg", active: true },
+      { title: "Nhà hàng Hạt Vừng - Trang 8 (Cơm & Mỳ, Đậu phụ, Rau canh)", url: "https://pub-56a5933ad4f348359d6e7b9b86f96055.r2.dev/lalita-nha-hang-hat-vung-08.jpg", active: true },
+      { title: "Nhà hàng Hạt Vừng - Trang 9 (Tráng miệng & Set Menu)", url: "https://pub-56a5933ad4f348359d6e7b9b86f96055.r2.dev/lalita-nha-hang-hat-vung-09.jpg", active: true },
+      { title: "Nhà hàng Hạt Vừng - Trang 10 (Bamboo Tray & Set Menu)", url: "https://pub-56a5933ad4f348359d6e7b9b86f96055.r2.dev/lalita-nha-hang-hat-vung-10.jpg", active: true },
+      { title: "Nhà hàng Hạt Vừng - Trang 11 (Đồ đặt trước 1 giờ)", url: "https://pub-56a5933ad4f348359d6e7b9b86f96055.r2.dev/lalita-nha-hang-hat-vung-11.jpg", active: true },
+      { title: "Nhà hàng Hạt Vừng - Trang 12 (Bìa sau)", url: "https://pub-56a5933ad4f348359d6e7b9b86f96055.r2.dev/lalita-nha-hang-hat-vung-12.jpg", active: true }
+    ];
+
     let roomsData = [];
     let promosData = [];
     let backgroundsData = [];
+    let servicesData = DEFAULT_SERVICE_SLIDES.map(s => ({ ...s }));
     let wifiSettings = { wifiName: "", wifiPass: "", hotelName: "", hotelLogo: "" };
 
     function notify(msg) {
@@ -376,7 +419,8 @@
           wifiPass: wifiSettings.wifiPass || "",
           hotelName: wifiSettings.hotelName || "",
           hotelLogo: wifiSettings.hotelLogo || "",
-          backgrounds: backgroundsData
+          backgrounds: backgroundsData,
+          services: servicesData
         }));
       } catch (_e) {}
     }
@@ -392,6 +436,9 @@
         wifiSettings.hotelLogo = parsed.hotelLogo || "";
         if (Array.isArray(parsed.backgrounds)) {
           backgroundsData = parsed.backgrounds;
+        }
+        if (Array.isArray(parsed.services) && parsed.services.length) {
+          servicesData = parsed.services;
         }
       } catch (_e) {}
     }
@@ -423,6 +470,10 @@
             backgroundsData = [{ title: "Ảnh nền khách sạn", url: String(data.bgImage), active: true }];
           }
 
+          if (Array.isArray(data.services) && data.services.length) {
+            servicesData = data.services;
+          }
+
           const cloudWifiName = data.wifiName || data.wifiSsid || (data.room && (data.room.wifiName || data.room.wifiSsid));
           const cloudWifiPass = data.wifiPass || data.wifiPassword || (data.room && (data.room.wifiPass || data.room.wifiPassword));
           if (cloudWifiName !== undefined || cloudWifiPass !== undefined) {
@@ -442,6 +493,7 @@
           renderRooms();
           renderPromos();
           renderBackgrounds();
+          renderServices();
           notify("Đã tải dữ liệu mới nhất từ Cloudflare.");
           return;
         }
@@ -452,6 +504,7 @@
       renderRooms();
       renderPromos();
       renderBackgrounds();
+      renderServices();
       notify("Chưa kết nối được Worker — kiểm tra lại API_BASE.");
     }
 
@@ -497,7 +550,7 @@
       }
     }
 
-    async function pushSettings() {
+    async function pushSettings(successMsg = "Đã lưu tên/logo, ảnh nền, Wi-Fi & dịch vụ lên Cloudflare.") {
       wifiSettings.wifiName = document.getElementById("wifiNameInput").value.trim();
       wifiSettings.wifiPass = document.getElementById("wifiPassInput").value.trim();
       wifiSettings.hotelName = document.getElementById("hotelNameInput").value.trim();
@@ -510,7 +563,8 @@
         bgImage: getActiveBgUrl(),
         backgrounds: backgroundsData,
         hotelName: wifiSettings.hotelName,
-        hotelLogo: wifiSettings.hotelLogo
+        hotelLogo: wifiSettings.hotelLogo,
+        services: servicesData
       };
 
       try {
@@ -527,7 +581,7 @@
           notify(data.error || "Đã lưu cục bộ; kiểm tra route /api/settings trên Worker.");
           return;
         }
-        notify("Đã lưu tên/logo, ảnh nền & Wi-Fi lên Cloudflare.");
+        notify(successMsg);
       } catch (e) {
         notify("Đã lưu cục bộ; lỗi mạng khi gửi lên Worker.");
       }
@@ -738,6 +792,58 @@
       });
     }
 
+    function renderServices() {
+      const tbody = document.getElementById("servicesBody");
+      tbody.innerHTML = "";
+
+      servicesData.forEach((s, idx) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>#${idx + 1}</strong></td>
+          <td>
+            <input type="text" class="full-input svc-title" data-idx="${idx}"
+              value="${escapeAttr(s.title)}" placeholder="VD: La Spa / Nhà hàng Hạt Vừng" />
+          </td>
+          <td>
+            <input type="text" class="full-input svc-url" data-idx="${idx}"
+              value="${escapeAttr(s.url)}" placeholder="https://pub-xxxx.r2.dev/lalita-la-spa-01.jpg" />
+          </td>
+          <td>
+            <select class="svc-active" data-idx="${idx}">
+              <option value="1" ${s.active !== false ? "selected" : ""}>Đang bật</option>
+              <option value="0" ${s.active === false ? "selected" : ""}>Tạm tắt</option>
+            </select>
+          </td>
+          <td>
+            <button class="btn-danger btn-sm svc-del" data-idx="${idx}">Xóa</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll(".svc-title").forEach(inp => {
+        inp.addEventListener("input", e => {
+          servicesData[Number(e.target.dataset.idx)].title = e.target.value;
+        });
+      });
+      tbody.querySelectorAll(".svc-url").forEach(inp => {
+        inp.addEventListener("input", e => {
+          servicesData[Number(e.target.dataset.idx)].url = e.target.value.trim();
+        });
+      });
+      tbody.querySelectorAll(".svc-active").forEach(sel => {
+        sel.addEventListener("change", e => {
+          servicesData[Number(e.target.dataset.idx)].active = e.target.value === "1";
+        });
+      });
+      tbody.querySelectorAll(".svc-del").forEach(btn => {
+        btn.addEventListener("click", e => {
+          servicesData.splice(Number(e.target.dataset.idx), 1);
+          renderServices();
+        });
+      });
+    }
+
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -769,6 +875,15 @@
       backgroundsData.push({ title: "Ảnh nền khách sạn", url: "", active: true });
       renderBackgrounds();
     });
+
+    document.getElementById("addServiceBtn").addEventListener("click", () => {
+      servicesData.push({ title: "Dịch vụ khách sạn", url: "", active: true });
+      renderServices();
+    });
+    document.getElementById("saveServicesBtn").addEventListener("click", () => {
+      pushSettings("Đã lưu danh sách slide Hotel Services lên Cloudflare.");
+    });
+
     document.getElementById("hotelNameInput").addEventListener("input", e => {
       wifiSettings.hotelName = e.target.value;
     });
@@ -781,7 +896,9 @@
     document.getElementById("wifiPassInput").addEventListener("input", e => {
       wifiSettings.wifiPass = e.target.value;
     });
-    document.getElementById("saveSettingsBtn").addEventListener("click", pushSettings);
+    document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+      pushSettings("Đã lưu tên/logo, ảnh nền, Wi-Fi & dịch vụ lên Cloudflare.");
+    });
 
     document.getElementById("reloadCloudBtn").addEventListener("click", loadFromCloud);
 
