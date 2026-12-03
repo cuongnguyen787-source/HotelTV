@@ -222,7 +222,7 @@
               <th style="width: 100px;">Phòng</th>
               <th style="width: 115px;">Trạng thái</th>
               <th>Tên khách hiển thị (Enter để xuống dòng cho khách thứ 2)</th>
-              <th style="width: 125px;">Ngôn ngữ</th>
+              <th style="width: 140px;">Ngôn ngữ</th>
               <th style="width: 215px;">Thao tác</th>
             </tr>
           </thead>
@@ -349,6 +349,7 @@
     const API_BASE = "https://hotel-tv-api.cuongnguyen787.workers.dev";
     const PIN_KEY = "hotel_admin_pin_v1";
     const LOCAL_SETTINGS_KEY = "hotel_admin_settings_v1";
+    const VALID_LANGS = ["fr", "en", "es", "it"];
 
     const DEFAULT_SERVICE_SLIDES = [
       { title: "La Spa - Menu & Price", url: "https://pub-56a5933ad4f348359d6e7b9b86f96055.r2.dev/lalita/lalita-la-spa-01.jpg", active: true },
@@ -371,6 +372,11 @@
     let backgroundsData = [];
     let servicesData = DEFAULT_SERVICE_SLIDES.map(s => ({ ...s }));
     let wifiSettings = { wifiName: "", wifiPass: "", hotelName: "", hotelLogo: "" };
+
+    function normalizeLang(lang) {
+      const code = String(lang || "").trim().toLowerCase();
+      return VALID_LANGS.includes(code) ? code : "fr";
+    }
 
     function notify(msg) {
       const el = document.getElementById("notice");
@@ -395,7 +401,7 @@
             room: code,
             guestName: code === "101" ? "Mr. Yamada" : "",
             status: code === "101" ? "occupied" : "vacant",
-            lang: "en",
+            lang: "fr",
             temp: 22,
             tempLow: 18
           });
@@ -461,7 +467,9 @@
         const res = await fetch(`${API_BASE}/api/state`, { cache: "no-store" });
         const data = await res.json();
         if (data && data.ok) {
-          roomsData = Array.isArray(data.rooms) && data.rooms.length ? data.rooms : createDefault50Rooms();
+          roomsData = Array.isArray(data.rooms) && data.rooms.length
+            ? data.rooms.map(r => ({ ...r, lang: normalizeLang(r.lang) }))
+            : createDefault50Rooms();
           promosData = Array.isArray(data.promos) ? data.promos : [];
 
           if (Array.isArray(data.backgrounds) && data.backgrounds.length) {
@@ -610,6 +618,7 @@
 
       filtered.forEach(item => {
         const isOccupied = item.status === "occupied" && item.guestName.trim() !== "";
+        const curLang = normalizeLang(item.lang);
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td><span class="room-badge">P.${item.room}</span></td>
@@ -624,10 +633,10 @@
           </td>
           <td>
             <select class="lang-select" data-room="${item.room}">
-              <option value="en" ${item.lang === "en" ? "selected" : ""}>English</option>
-              <option value="ja" ${item.lang === "ja" ? "selected" : ""}>日本語</option>
-              <option value="zh" ${item.lang === "zh" ? "selected" : ""}>中文</option>
-              <option value="ko" ${item.lang === "ko" ? "selected" : ""}>한국어</option>
+              <option value="fr" ${curLang === "fr" ? "selected" : ""}>Français</option>
+              <option value="en" ${curLang === "en" ? "selected" : ""}>English</option>
+              <option value="es" ${curLang === "es" ? "selected" : ""}>Español</option>
+              <option value="it" ${curLang === "it" ? "selected" : ""}>Italiano</option>
             </select>
           </td>
           <td>
@@ -655,7 +664,7 @@
         sel.addEventListener("change", e => {
           const target = roomsData.find(r => String(r.room) === String(e.target.dataset.room));
           if (target) {
-            target.lang = e.target.value;
+            target.lang = normalizeLang(e.target.value);
             pushRooms(`Đã đổi ngôn ngữ phòng ${e.target.dataset.room}.`);
           }
         });
@@ -806,7 +815,7 @@
           </td>
           <td>
             <input type="text" class="full-input svc-url" data-idx="${idx}"
-              value="${escapeAttr(s.url)}" placeholder="https://pub-xxxx.r2.dev/lalita-la-spa-01.jpg" />
+              value="${escapeAttr(s.url)}" placeholder="https://pub-xxxx.r2.dev/lalita/lalita-la-spa-01.jpg" />
           </td>
           <td>
             <select class="svc-active" data-idx="${idx}">
