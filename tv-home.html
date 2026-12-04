@@ -1532,7 +1532,7 @@
     }
 
     async function syncFromCloud() {
-      if (isLauncherPaused || isSyncing) return;
+      if (isLauncherPaused || isSyncing || document.visibilityState !== "visible") return;
       isSyncing = true;
       try {
         const res = await fetch(`${API_BASE}/api/state?room=${encodeURIComponent(roomCode)}&_t=${Date.now()}`, {
@@ -1688,7 +1688,7 @@
     setFocus(1);
     syncFromCloud();
     setInterval(() => { if (!isLauncherPaused) updateClock(); }, 15000);
-    setInterval(syncFromCloud, 15000);
+    setInterval(syncFromCloud, 300000);
   </script>
 </body>
 </html>
